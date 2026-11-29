@@ -1,0 +1,42 @@
+{
+	"appId": "com.belajaranak.app",
+	"appName": "Belajar Anak",
+	"webDir": "www",
+	"bundledWebRuntime": false,
+	"android": {
+		"allowMixedContent": true,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false,
+		"minWebViewVersion": 60,
+		"appendUserAgent": "BelajarAnakApp",
+		"overrideUserAgent": null,
+		"backgroundColor": "#FFF9F0",
+		"initialFocus": true
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 2000,
+			"launchAutoHide": true,
+			"backgroundColor": "#FF6B6B",
+			"androidScaleType": "CENTER_CROP",
+			"showSpinner": false
+		},
+		"StatusBar": {
+			"style": "DARK",
+			"backgroundColor": "#FF6B6B",
+			"overlaysWebView": false
+		},
+		"Keyboard": {
+			"resize": "body",
+			"style": "DARK"
+		}
+	},
+	"server": {
+		"androidScheme": "https",
+		"cleartext": false,
+		"allowNavigation": [
+			"fonts.googleapis.com",
+			"fonts.gstatic.com"
+		]
+	}
+}
