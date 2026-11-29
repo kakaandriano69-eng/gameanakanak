@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Android-optimized viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#FF6B6B" />
+  <meta name="msapplication-navbutton-color" content="#FF6B6B" />
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <!-- Favicon / Icons -->
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Belajar Anak 🌟</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
+  <!-- Capacitor -->
+  <script src="capacitor.js" defer></script>
+</head>
+<body>
+
+<!-- ===== FLOATING DECORATIONS ===== -->
+<div class="floating-stars" id="floatingStars"></div>
+
+<!-- ===== SCREENS ===== -->
+
+<!-- SCREEN: SPLASH -->
+<div id="screen-splash" class="screen active">
+  <div class="splash-content">
+    <div class="splash-logo">🌈</div>
+    <h1 class="splash-title">Belajar Anak</h1>
+    <p class="splash-sub">Belajar sambil bermain!</p>
+    <div class="loading-bar"><div class="loading-fill" id="loadingFill"></div></div>
+  </div>
+</div>
+
+<!-- SCREEN: HOME MENU -->
+<div id="screen-home" class="screen">
+  <div class="home-header">
+    <div class="home-stars">⭐ <span id="totalStars">0</span></div>
+    <h1 class="home-title">🌈 Belajar Anak</h1>
+    <button class="btn-music" id="btnMusic" onclick="toggleMusic()">🎵</button>
+  </div>
+
+  <div class="menu-grid">
+    <button class="menu-card card-animal" onclick="showScreen('screen-animal-select')">
+      <span class="menu-emoji">🐾</span>
+      <span class="menu-label">Puzzle Hewan</span>
+      <div class="card-shine"></div>
+    </button>
+    <button class="menu-card card-letter" onclick="showScreen('screen-letter-game')">
+      <span class="menu-emoji">🔤</span>
+      <span class="menu-label">Puzzle Huruf</span>
+      <div class="card-shine"></div>
+    </button>
+    <button class="menu-card card-number" onclick="showScreen('screen-number-game')">
+      <span class="menu-emoji">🔢</span>
+      <span class="menu-label">Puzzle Angka</span>
+      <div class="card-shine"></div>
+    </button>
+    <button class="menu-card card-shape" onclick="showScreen('screen-shape-game')">
+      <span class="menu-emoji">🔷</span>
+      <span class="menu-label">Puzzle Bentuk</span>
+      <div class="card-shine"></div>
+    </button>
+    <button class="menu-card card-color" onclick="showScreen('screen-color-game')">
+      <span class="menu-emoji">🎨</span>
+      <span class="menu-label">Cocokkan Warna</span>
+      <div class="card-shine"></div>
+    </button>
+    <button class="menu-card card-count" onclick="showScreen('screen-count-song')">
+      <span class="menu-emoji">🎶</span>
+      <span class="menu-label">Lagu Berhitung</span>
+      <div class="card-shine"></div>
+    </button>
+  </div>
+
+  <div class="home-cloud cloud1">☁️</div>
+  <div class="home-cloud cloud2">☁️</div>
+  <div class="home-cloud cloud3">⛅</div>
+</div>
+
+<!-- SCREEN: ANIMAL SELECT -->
+<div id="screen-animal-select" class="screen">
+  <div class="game-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">◀ Kembali</button>
+    <h2>🐾 Pilih Hewan</h2>
+    <div></div>
+  </div>
+  <div class="animal-select-grid" id="animalSelectGrid"></div>
+</div>
+
+<!-- SCREEN: ANIMAL PUZZLE -->
+<div id="screen-animal-puzzle" class="screen">
+  <div class="game-header">
+    <button class="btn-back" onclick="showScreen('screen-animal-select')">◀ Kembali</button>
+    <h2 id="animalPuzzleTitle">🐱 Kucing</h2>
+    <div class="score-badge">⭐ <span id="animalScore">0</span></div>
+  </div>
+  <div class="puzzle-container">
+    <div class="puzzle-hint" id="puzzleHint"></div>
+    <div class="puzzle-board" id="puzzleBoard"></div>
+    <div class="puzzle-pieces" id="puzzlePieces"></div>
+  </div>
+  <button class="btn-sound" id="btnAnimalSound" onclick="playAnimalSound()">🔊 Dengar Suara</button>
+</div>
+
+<!-- SCREEN: LETTER GAME -->
+<div id="screen-letter-game" class="screen">
+  <div class="game-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">◀ Kembali</button>
+    <h2>🔤 Puzzle Huruf</h2>
+    <div class="score-badge">⭐ <span id="letterScore">0</span></div>
+  </div>
+  <div class="letter-container">
+    <div class="letter-question" id="letterQuestion"></div>
+    <div class="letter-word-display" id="letterWordDisplay"></div>
+    <div class="letter-choices" id="letterChoices"></div>
+    <div class="letter-progress">
+      <span id="letterProgress">1 / 10</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: NUMBER GAME -->
+<div id="screen-number-game" class="screen">
+  <div class="game-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">◀ Kembali</button>
+    <h2>🔢 Puzzle Angka</h2>
+    <div class="score-badge">⭐ <span id="numberScore">0</span></div>
+  </div>
+  <div class="number-container">
+    <div class="number-question" id="numberQuestion"></div>
+    <div class="number-emoji-display" id="numberEmojiDisplay"></div>
+    <div class="number-choices" id="numberChoices"></div>
+    <div class="letter-progress">
+      <span id="numberProgress">1 / 10</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: SHAPE GAME -->
+<div id="screen-shape-game" class="screen">
+  <div class="game-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">◀ Kembali</button>
+    <h2>🔷 Puzzle Bentuk</h2>
+    <div class="score-badge">⭐ <span id="shapeScore">0</span></div>
+  </div>
+  <div class="shape-container">
+    <p class="shape-instruction">Cocokkan bentuk yang sama!</p>
+    <div class="shape-question" id="shapeQuestion"></div>
+    <div class="shape-choices" id="shapeChoices"></div>
+    <div class="letter-progress">
+      <span id="shapeProgress">1 / 8</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: COLOR GAME -->
+<div id="screen-color-game" class="screen">
+  <div class="game-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">◀ Kembali</button>
+    <h2>🎨 Cocokkan Warna</h2>
+    <div class="score-badge">⭐ <span id="colorScore">0</span></div>
+  </div>
+  <div class="color-container">
+    <p class="shape-instruction">Pilih warna yang cocok!</p>
+    <div class="color-target" id="colorTarget"></div>
+    <div class="color-choices" id="colorChoices"></div>
+    <div class="letter-progress">
+      <span id="colorProgress">1 / 8</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: COUNT SONG -->
+<div id="screen-count-song" class="screen">
+  <div class="game-header">
+    <button class="btn-back" onclick="showScreen('screen-home')">◀ Kembali</button>
+    <h2>🎶 Lagu Berhitung</h2>
+    <div></div>
+  </div>
+  <div class="count-container">
+    <div class="count-display" id="countDisplay">
+      <div class="count-number" id="countNumber">1</div>
+      <div class="count-emoji" id="countEmoji">🍎</div>
+      <div class="count-word" id="countWord">SATU</div>
+    </div>
+    <div class="count-emojis-row" id="countEmojisRow"></div>
+    <div class="count-controls">
+      <button class="btn-count-nav" onclick="prevCount()">◀</button>
+      <button class="btn-count-play" id="btnCountPlay" onclick="singCount()">🎵 Nyanyikan!</button>
+      <button class="btn-count-nav" onclick="nextCount()">▶</button>
+    </div>
+    <div class="count-dots" id="countDots"></div>
+    <button class="btn-count-auto" id="btnAutoPlay" onclick="toggleAutoPlay()">▶ Auto Play</button>
+  </div>
+</div>
+
+<!-- OVERLAY: WIN / CELEBRATE -->
+<div id="overlay-win" class="overlay hidden">
+  <div class="win-box">
+    <div class="win-emoji" id="winEmoji">🎉</div>
+    <h2 class="win-title" id="winTitle">Hebat!</h2>
+    <p class="win-sub" id="winSub">Kamu mendapat ⭐</p>
+    <div class="confetti-box" id="confettiBox"></div>
+    <button class="btn-next" id="btnWinNext" onclick="winNext()">Lanjut ▶</button>
+  </div>
+</div>
+
+<!-- OVERLAY: WRONG -->
+<div id="overlay-wrong" class="overlay hidden">
+  <div class="wrong-box">
+    <div class="wrong-emoji">😊</div>
+    <h2 class="wrong-title">Coba Lagi!</h2>
+    <p class="wrong-sub">Kamu pasti bisa!</p>
+  </div>
+</div>
+
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
